@@ -28,12 +28,46 @@ p{color:var(--muted);line-height:1.55}.hero{display:flex;align-items:center;heig
 .footer{position:absolute;bottom:17px;left:48px;color:#71809e;font-size:9px;letter-spacing:.08em}.slideNo{position:absolute;bottom:16px;right:48px;color:var(--cyan);font-size:10px}
 .controls{height:62px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #273452;background:#0b1224}.btn{border:1px solid #3a4d70;background:#172440;color:var(--ink);padding:9px 17px;border-radius:9px;cursor:pointer;font-weight:700}.btn:hover{border-color:var(--cyan);color:var(--cyan)}.counter{font-size:11px;color:var(--muted);min-width:70px;text-align:center}.progress{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}
 .sources{font-size:10px;line-height:1.55;word-break:break-word}.sources a{color:var(--cyan);text-decoration:none}.sources a:hover{text-decoration:underline}
+
+/* Premium motion layer */
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(70px);opacity:.23;mix-blend-mode:screen}
+body:before{width:42vw;height:42vw;left:-12vw;top:-18vw;background:radial-gradient(circle,#27dff4 0,transparent 68%);animation:ambientDrift 17s ease-in-out infinite alternate}
+body:after{width:48vw;height:48vw;right:-16vw;bottom:-24vw;background:radial-gradient(circle,#995cff 0,transparent 68%);animation:ambientDrift 21s ease-in-out infinite alternate-reverse}
+@keyframes ambientDrift{0%{transform:translate3d(0,0,0) scale(.88)}50%{transform:translate3d(8vw,5vh,0) scale(1.12)}100%{transform:translate3d(-3vw,9vh,0) scale(.96)}}
+.deck{position:relative;z-index:1}
+.top{position:relative;z-index:5;backdrop-filter:blur(18px)}
+.top-actions{display:flex;align-items:center;gap:18px}
+.download-ppt{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;text-decoration:none;color:#07121f;background:linear-gradient(100deg,#30dcf2,#7df0d1,#a66aff,#30dcf2);background-size:250% 100%;font-size:11px;font-weight:900;letter-spacing:.03em;box-shadow:0 0 22px #30dcf255;animation:buttonGlow 3.5s ease-in-out infinite,gradientFlow 7s linear infinite;transition:transform .25s,box-shadow .25s}
+.download-ppt:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 34px #30dcf288}
+@keyframes buttonGlow{0%,100%{filter:brightness(1);box-shadow:0 0 16px #30dcf244}50%{filter:brightness(1.18);box-shadow:0 0 30px #a66aff88}}
+@keyframes gradientFlow{to{background-position:250% 0}}
+.stage{z-index:1}
+.slide{transform-style:preserve-3d;transition:border-color .35s,box-shadow .35s}
+.slide.active{animation:slideEnter .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideEnter{0%{opacity:0;transform:translateY(28px) scale(.975) rotateX(2deg);filter:blur(5px)}65%{opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1) rotateX(0)}}
+.slide.active .kicker{animation:riseIn .65s .08s both}
+.slide.active h1,.slide.active h2{animation:riseIn .8s .14s both}
+.slide.active .sub,.slide.active .hero-copy>p{animation:riseIn .8s .23s both}
+.slide.active .card,.slide.active .callout,.slide.active .item{animation:riseIn .65s both}
+.slide.active .card:nth-child(2){animation-delay:.08s}.slide.active .card:nth-child(3){animation-delay:.15s}.slide.active .card:nth-child(4){animation-delay:.22s}.slide.active .card:nth-child(5){animation-delay:.29s}.slide.active .card:nth-child(6){animation-delay:.36s}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-6px);border-color:#30dcf2aa;box-shadow:0 14px 34px #0006,0 0 22px #30dcf21c}
+.orb{animation:orbPulse 9s ease-in-out infinite,orbRotate 38s linear infinite}
+@keyframes orbPulse{0%,100%{transform:scale(.94);box-shadow:0 0 0 42px #a66aff18,0 0 0 84px #30dcf20d,0 0 90px #5378ff44}50%{transform:scale(1.06);box-shadow:0 0 0 54px #a66aff20,0 0 0 102px #30dcf214,0 0 120px #5378ff66}}
+@keyframes orbRotate{to{rotate:360deg}}
+.controls{position:relative;z-index:3;backdrop-filter:blur(18px)}
+.btn{transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 20px #30dcf222}
+.progress{box-shadow:0 0 14px #30dcf2aa}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 @media(max-width:800px){.slide{padding:28px 22px 45px;height:calc(100vh - 116px);min-height:0}.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.orb{opacity:.22;right:-5%;top:10%}.item{grid-template-columns:25px 1fr}.item span,.item em{grid-column:2}.mockgrid{grid-template-columns:1fr}.footer{left:22px}.slideNo{right:22px}.table{font-size:8px}.table th,.table td{padding:7px 4px}}
-@media(max-width:480px){.top{padding:0 13px}.top small{display:none}.slide{width:98vw;padding:23px 16px 43px}.g4{grid-template-columns:1fr 1fr}.card{padding:14px}.flow{flex-wrap:wrap}.node{min-width:28%}.arrow{display:none}}
+@media(max-width:480px){.top{padding:0 13px}.top-actions{gap:8px}.top-actions small{display:none}.download-ppt{padding:9px 12px;font-size:10px}.slide{width:98vw;padding:23px 16px 43px}.g4{grid-template-columns:1fr 1fr}.card{padding:14px}.flow{flex-wrap:wrap}.node{min-width:28%}.arrow{display:none}}
 </style>
 </head>
 <body><div class="deck">
-<header class="top"><div class="brand">IDEYALABS / STRATEGY CHALLENGE</div><small>AI-POWERED TEST MANAGEMENT PLATFORM</small></header>
+<header class="top"><div class="brand">IDEYALABS / STRATEGY CHALLENGE</div><div class="top-actions"><small>AI-POWERED TEST MANAGEMENT PLATFORM</small><a class="download-ppt" href="./Ideyalabs_AI_Test_Management_Market_Strategy.pptx" download><span aria-hidden="true">↓</span> Download PPT</a></div></header>
 <main class="stage">
 <section class="slide active"><div class="hero"><div class="hero-copy"><div class="kicker">Market opportunity assessment · 24 December 2026</div><h1>THE NEXT ERA OF<br>SOFTWARE QUALITY</h1><p style="font-size:18px;max-width:600px">A market opportunity assessment for an AI-powered test management platform.</p><div class="pills"><span class="pill">MARKET LANDSCAPE</span><span class="pill" style="color:var(--purple)">MVP STRATEGY</span><span class="pill" style="color:var(--green)">BUILD VS. BUY</span></div></div><div class="orb"></div></div><div class="footer">PREPARED FOR MANAGEMENT DISCUSSION</div><div class="slideNo">01</div></section>
 <section class="slide"><div class="kicker">01 / Executive thesis</div><h2>Don’t build another test repository.<br>Build release confidence.</h2><p class="sub">AI test authoring is already entering the market. The wedge must be smarter decisions across fragmented QA workflows.</p><div class="grid g2"><div class="card" style="grid-row:span 2"><div class="accent" style="font-size:11px;font-weight:800">THE STRATEGIC BET</div><div class="big">Turn scattered test signals into a clear, explainable release decision.</div><p>Connect requirements, manual tests, automation results, defects and change impact — then recommend what to test next and why.</p></div><div class="card"><h3 class="accent">WHY NOW</h3><p>AI is moving from test-case drafting into planning, maintenance, failure analysis and test selection.</p></div><div class="card"><h3 class="purple">WHERE TO WIN</h3><p>Own the decision layer: cross-tool context, explainable risk, fast onboarding and measurable outcomes.</p></div></div><div class="footer">IDEYALABS / PRODUCT STRATEGY</div><div class="slideNo">02</div></section>

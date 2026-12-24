@@ -98,12 +98,54 @@ body:after{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:0;ba
 .slideNo{transition:opacity .4s}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.slide.active,.slide.active *{animation:none!important;transition:none!important}}
 
+
+/* HIGH-IMPACT OPENING HERO */
+.hero{position:relative;min-height:430px;perspective:1100px}
+.hero-copy{position:relative;z-index:4;max-width:57%;padding-top:38px}
+.hero-copy h1{font-size:clamp(42px,6.4vw,82px);text-shadow:0 0 36px #30dcf233}
+.hero-copy .kicker{display:inline-flex;padding:9px 13px;border:1px solid #30dcf255;border-radius:99px;background:#30dcf20d;box-shadow:0 0 24px #30dcf21c;animation:kickerPulse 2.8s ease-in-out infinite}
+.hero-copy h1{animation:heroHeadline 1.35s cubic-bezier(.16,1,.3,1) both!important}
+.hero-copy>p{animation:riseIn 1s .35s both}
+.hero-copy .pills{animation:riseIn 1s .55s both}
+@keyframes heroHeadline{0%{opacity:0;filter:blur(18px);transform:translateY(40px) scale(.94);letter-spacing:.02em}65%{opacity:1;filter:blur(0)}100%{transform:none;letter-spacing:-.045em}}
+@keyframes kickerPulse{0%,100%{box-shadow:0 0 12px #30dcf222}50%{box-shadow:0 0 30px #30dcf277}}
+.hero-reactor{position:absolute;right:1%;top:50%;width:min(42vw,480px);height:min(42vw,480px);min-width:300px;min-height:300px;transform:translateY(-48%);display:grid;place-items:center;z-index:2;filter:drop-shadow(0 0 42px #5378ff55);animation:reactorFloat 7s ease-in-out infinite}
+@keyframes reactorFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.reactor-ring{position:absolute;border-radius:50%;border:1px solid #30dcf277;box-shadow:inset 0 0 28px #30dcf218,0 0 26px #30dcf222}
+.ring-a{inset:6%;border-style:dashed;animation:spin 24s linear infinite}
+.ring-b{inset:16%;border-color:#a66aff99;transform:rotateX(68deg) rotateZ(0deg);animation:spinReverse 13s linear infinite}
+.ring-c{inset:23%;border-width:2px;border-color:#4fdca088;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinReverse{to{transform:rotateX(68deg) rotateZ(-360deg)}}
+.reactor-core{width:36%;height:36%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 35% 25%,#344f8e,#111b38 58%,#080e20);border:1px solid #8beeffaa;box-shadow:0 0 24px #30dcf299,0 0 75px #5378ff88,inset 0 0 34px #30dcf244;animation:corePulse 3.2s ease-in-out infinite}
+.reactor-core span{font-size:clamp(42px,5vw,66px);font-weight:950;letter-spacing:-.08em;background:linear-gradient(120deg,#fff,#30dcf2 48%,#b98aff);color:transparent;background-clip:text}
+.reactor-core small{text-align:center;font-size:8px;letter-spacing:.22em;color:#c6eaff;font-weight:800}
+@keyframes corePulse{0%,100%{scale:.96;box-shadow:0 0 24px #30dcf277,0 0 65px #5378ff66,inset 0 0 34px #30dcf222}50%{scale:1.06;box-shadow:0 0 42px #30dcf2bb,0 0 105px #5378ffbb,inset 0 0 45px #30dcf255}}
+.reactor-scan{position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 76%,#30dcf244 88%,transparent 93%);animation:spin 5s linear infinite;mask:radial-gradient(circle,transparent 53%,#000 55%,#000 58%,transparent 60%)}
+.float-chip{position:absolute;padding:11px 14px;border:1px solid #5475a9aa;border-radius:12px;background:#0b1428eF;backdrop-filter:blur(12px);font-size:9px;letter-spacing:.08em;color:#d8eaff;box-shadow:0 12px 35px #0008,0 0 22px #30dcf222;white-space:nowrap;animation:chipFloat 4s ease-in-out infinite}
+.float-chip b{color:#4fdca0;margin-left:6px}
+.chip-one{top:16%;right:-1%;animation-delay:-.7s}.chip-two{bottom:19%;right:-5%;animation-delay:-1.8s}.chip-three{bottom:4%;left:2%;animation-delay:-2.6s}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -11px}}
+.reactor-particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#8af2ff;box-shadow:0 0 16px 5px #30dcf288}
+.p-one{top:12%;left:24%;animation:particleOrbit 8s linear infinite}.p-two{bottom:17%;right:17%;animation:particleOrbit 11s linear infinite reverse}.p-three{top:47%;right:3%;animation:particleOrbit 6s linear infinite}
+@keyframes particleOrbit{to{transform:rotate(360deg) translateX(125px) rotate(-360deg)}}
+@media(max-width:800px){.hero{min-height:600px}.hero-copy{max-width:100%;padding-top:12px}.hero-reactor{top:auto;bottom:-2%;right:50%;transform:translateX(50%);width:310px;height:310px;min-width:0;min-height:0}.chip-two{right:-4%}}
+@media(prefers-reduced-motion:reduce){.hero-reactor,.reactor-ring,.reactor-core,.reactor-scan,.float-chip,.reactor-particle,.hero-copy h1{animation:none!important}}
+
 </style>
 </head>
 <body><div class="deck">
 <header class="top"><div class="brand">IDEYALABS / STRATEGY CHALLENGE</div><div class="top-actions"><small>AI-POWERED TEST MANAGEMENT PLATFORM</small><a class="download-ppt" href="./Ideyalabs_AI_Test_Management_Market_Strategy.pptx" download><span aria-hidden="true">↓</span> Download PPT</a></div></header>
 <main class="stage">
-<section class="slide active"><div class="hero"><div class="hero-copy"><div class="kicker">Market opportunity assessment · 24 December 2026</div><h1>THE NEXT ERA OF<br>SOFTWARE QUALITY</h1><p style="font-size:18px;max-width:600px">A market opportunity assessment for an AI-powered test management platform.</p><div class="pills"><span class="pill">MARKET LANDSCAPE</span><span class="pill" style="color:var(--purple)">MVP STRATEGY</span><span class="pill" style="color:var(--green)">BUILD VS. BUY</span></div></div><div class="orb"></div></div><div class="footer">PREPARED FOR MANAGEMENT DISCUSSION</div><div class="slideNo">01</div></section>
+<section class="slide active"><div class="hero"><div class="hero-copy"><div class="kicker">Market opportunity assessment · 24 December 2026</div><h1>THE NEXT ERA OF<br>SOFTWARE QUALITY</h1><p style="font-size:18px;max-width:600px">A market opportunity assessment for an AI-powered test management platform.</p><div class="pills"><span class="pill">MARKET LANDSCAPE</span><span class="pill" style="color:var(--purple)">MVP STRATEGY</span><span class="pill" style="color:var(--green)">BUILD VS. BUY</span></div></div><div class="orb"></div>
+<div class="hero-reactor" aria-hidden="true">
+ <div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div><div class="reactor-ring ring-c"></div>
+ <div class="reactor-core"><span>AI</span><small>QUALITY<br>INTELLIGENCE</small></div>
+ <div class="reactor-scan"></div>
+ <div class="float-chip chip-one">◈  RISK ENGINE <b>LIVE</b></div>
+ <div class="float-chip chip-two">✳  TEST COVERAGE <b>+24%</b></div>
+ <div class="float-chip chip-three">⌁  RELEASE SIGNAL <b>CONNECTED</b></div>
+ <div class="reactor-particle p-one"></div><div class="reactor-particle p-two"></div><div class="reactor-particle p-three"></div>
+</div></div><div class="footer">PREPARED FOR MANAGEMENT DISCUSSION</div><div class="slideNo">01</div></section>
 <section class="slide"><div class="kicker">01 / Executive thesis</div><h2>Don’t build another test repository.<br>Build release confidence.</h2><p class="sub">AI test authoring is already entering the market. The wedge must be smarter decisions across fragmented QA workflows.</p><div class="grid g2"><div class="card" style="grid-row:span 2"><div class="accent" style="font-size:11px;font-weight:800">THE STRATEGIC BET</div><div class="big">Turn scattered test signals into a clear, explainable release decision.</div><p>Connect requirements, manual tests, automation results, defects and change impact — then recommend what to test next and why.</p></div><div class="card"><h3 class="accent">WHY NOW</h3><p>AI is moving from test-case drafting into planning, maintenance, failure analysis and test selection.</p></div><div class="card"><h3 class="purple">WHERE TO WIN</h3><p>Own the decision layer: cross-tool context, explainable risk, fast onboarding and measurable outcomes.</p></div></div><div class="footer">IDEYALABS / PRODUCT STRATEGY</div><div class="slideNo">02</div></section>
 <section class="slide"><div class="kicker">02 / Market landscape</div><h2>Four product archetypes shape the competitive field.</h2><p class="sub">The category spans standalone test management, Jira-native products, enterprise quality platforms and testing ecosystems.</p><div class="grid g4"><div class="card"><h3 class="accent">STANDALONE</h3><div class="big" style="font-size:19px">TestRail<br>PractiTest<br>Qase</div><p>Repository, plans, runs, traceability and reporting.</p></div><div class="card"><h3 class="purple">JIRA-NATIVE</h3><div class="big" style="font-size:19px">Zephyr<br>Xray</div><p>Testing embedded in Jira work items and sprint delivery.</p></div><div class="card"><h3 class="green">ENTERPRISE</h3><div class="big" style="font-size:19px">Tricentis qTest<br>OpenText</div><p>Portfolio governance, integrations, scale and controls.</p></div><div class="card"><h3 class="amber">TEST ECOSYSTEM</h3><div class="big" style="font-size:19px">BrowserStack</div><p>Management connected to browser/device execution and AI agents.</p></div></div><div class="callout">MARKET SIGNAL &nbsp; AI is not enough by itself. Workflow context + trustworthy decisions + adoption experience are harder-to-copy advantages.</div><div class="footer">IDEYALABS / PRODUCT STRATEGY</div><div class="slideNo">03</div></section>
 <section class="slide"><div class="kicker">03 / Competitor analysis</div><h2>Six competitors define the bar — in different ways.</h2><p class="sub">Qualitative positioning based on public product documentation; not a third-party benchmark or claim of feature parity.</p><div class="grid g2">
